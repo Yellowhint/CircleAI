@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5f3ef" />
+  <title>Circle — your AI, your way</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Circle home"><span class="brand-mark">c</span><span>circle<span class="brand-dot">.</span></span></a>
+      <div class="side-label">YOUR SPACE</div>
+      <button class="nav-item active" data-mode="live"><span class="nav-icon">◉</span> Live chat <span class="live-pill">LIVE</span></button>
+      <button class="nav-item" data-mode="chat"><span class="nav-icon">▤</span> Text chat</button>
+      <button class="nav-item" data-mode="dot"><span class="nav-icon">✳</span> Dot mode</button>
+      <div class="recent-heading"><div class="side-label recent-label">RECENT</div><button class="new-chat" id="newChat" title="Start a new chat" aria-label="Start a new chat">＋</button></div>
+      <div class="history-list" id="historyList"></div>
+      <div class="sidebar-bottom">
+      <button class="profile" id="openAccount"><div class="avatar small" id="profileAvatar">C</div><div><b id="profileName">Your Circle</b><span id="profileEmail">This device</span></div><span class="more">⌄</span></button>
+      </div>
+    </aside>
+
+    <section class="main-panel">
+      <header class="topbar"><div class="mobile-brand"><span class="brand-mark">c</span> circle<span class="brand-dot">.</span></div><div class="mode-switch" role="tablist" aria-label="Choose a mode"><button class="mode-tab selected" data-mode="live" role="tab" aria-selected="true">◉ <span>Live</span></button><button class="mode-tab" data-mode="chat" role="tab" aria-selected="false">▤ <span>Chat</span></button><button class="mode-tab" data-mode="dot" role="tab" aria-selected="false">✳ <span>Dot</span></button></div><div class="top-actions"><button class="account-mobile" id="openAccountMobile" aria-label="Account">C</button><button class="icon-button settings" id="openSettings" aria-label="Settings">☷</button></div></header>
+
+      <section class="live-view view active-view" id="liveView">
+        <div class="live-content">
+          <div class="eyebrow"><span class="status-dot"></span> HERE WITH YOU</div>
+          <h1>Hi<span id="liveGreetingName"></span>, I’m Circle<span class="period">.</span></h1>
+          <p class="intro">Start a call and talk naturally. Preview replies are built in for now.</p>
+          <div class="orb-wrap"><div class="orb-glow"></div><div class="orb"><div class="orb-shine"></div><div class="orb-core"></div></div><div class="orb-ring ring-one"></div><div class="orb-ring ring-two"></div></div>
+          <p class="voice-status" id="voiceStatus">Whenever you’re ready</p>
+          <div class="live-controls"><button class="talk-button" id="talkButton"><span class="mic-icon">⌁</span><span id="talkLabel">Start a call</span></button><div class="call-controls" id="callControls" hidden><button class="mute-button" id="muteButton" aria-pressed="false">◉ <span>Mute</span></button><span class="call-duration" id="callDuration">00:00</span></div></div>
+          <div class="transcript" id="transcript" aria-live="polite"></div>
+          <div class="suggestions"><button class="suggestion">I need a little perspective <span>↗</span></button><button class="suggestion">Help me unwind <span>↗</span></button><button class="suggestion">Let’s talk about anything <span>↗</span></button></div>
+        </div>
+      </section>
+
+      <section class="chat-view view" id="chatView">
+        <div class="chat-shell"><div class="chat-session-bar" id="chatSessionBar" hidden><span id="chatSessionTitle"></span><button type="button" id="deleteCurrentChat" aria-label="Delete this conversation" title="Delete conversation">×</button></div><div class="chat-welcome" id="chatWelcome"><div class="chat-sparkle">✳</div><div class="eyebrow">YOUR SPACE</div><h1><span id="chatGreeting">What’s on your mind</span><span class="period">?</span></h1><p class="intro">Ask anything, work through an idea, or just say hello.</p><div class="chat-prompts"><button class="prompt-card" data-prompt="Help me plan a calmer week"><span>◷</span><b>Plan a calmer week</b><small>Make room for what matters</small><i>↗</i></button><button class="prompt-card" data-prompt="Help me get started on a task I have been putting off"><span>✧</span><b>Get unstuck</b><small>Take the first small step</small><i>↗</i></button><button class="prompt-card" data-prompt="I want to learn something interesting today"><span>⌘</span><b>Explore an idea</b><small>Follow your curiosity</small><i>↗</i></button></div></div><div class="chat-messages" id="chatMessages" aria-live="polite"></div><div class="chat-composer-wrap"><form class="chat-composer" id="chatForm"><textarea id="chatInput" rows="1" placeholder="Message Circle (try /note, /timer, or /remind)" aria-label="Message Circle"></textarea><div class="composer-bottom"><span>Enter to send · /note text · /timer 5m · /remind 20m text</span><button type="submit" aria-label="Send message">↑</button></div></form><div class="chat-tools"><button type="button" id="exportChat">↓ <span>Export chats</span></button><span>Connect Firebase for real AI · local preview is available</span></div></div></div>
+      </section>
+
+      <section class="dot-view view" id="dotView">
+        <div class="dot-header"><div><div class="eyebrow"><span class="status-dot"></span> YOUR LITTLE COMPANION</div><h1>Just hanging out<span class="period">.</span></h1><p class="intro">No agenda needed. I’m right here.</p></div><button class="icon-button">···</button></div>
+        <div class="room"><div class="window"><div class="sun"></div><div class="skyline"><i></i><i></i><i></i><i></i><i></i></div></div><div class="plant plant-left"><i></i><i></i><i></i><b></b></div><div class="shelf"><span>✿</span><span>▱</span><span>◖</span></div><div class="dot-character" id="dotCharacter"><div class="dot-shadow"></div><div class="dot-body"><div class="dot-ear left-ear"></div><div class="dot-ear right-ear"></div><div class="dot-face"><span class="eye eye-left"></span><span class="eye eye-right"></span><span class="cheek cheek-left"></span><span class="cheek cheek-right"></span><span class="mouth"></span></div><div class="dot-blush"></div></div><div class="dot-feet"><i></i><i></i></div><div class="sparkle s1">✦</div><div class="sparkle s2">✧</div><div class="sparkle s3">✦</div></div><div class="floor"></div><div class="rug"></div><div class="plant plant-right"><i></i><i></i><i></i><b></b></div><div class="room-caption" id="roomCaption">Dot’s having a slow moment ☁️</div></div>
+        <div class="dot-controls"><div class="dot-greeting"><div class="avatar">D</div><div><b>Dot</b><span id="dotMood">Feeling cozy today</span></div><span class="online-indicator"></span></div><div class="dot-input-row"><input id="dotInput" type="text" placeholder="Say something to Dot…" aria-label="Message Dot"/><button id="dotSend" aria-label="Send message">↑</button></div><div class="mood-actions"><button data-message="Tell me about your day" data-caption="Dot’s all ears 👂">♡ <span>Check in</span></button><button data-message="Let's do something fun" data-caption="Dot’s ready for a little fun ✨">✧ <span>Do something</span></button><button data-message="Just sit with me for a bit" data-caption="Dot’s here beside you ☁️">☁ <span>Just be</span></button></div></div>
+      </section>
+      <footer class="footer"><span>Take your time. This is your space.</span><span>Made with care <b>♡</b></span></footer>
+    </section>
+  </main>
+  <div class="modal-backdrop" id="accountBackdrop" hidden><section class="settings-modal account-modal" role="dialog" aria-modal="true" aria-labelledby="accountTitle"><button class="modal-close" id="closeAccount" aria-label="Close account">×</button><div class="eyebrow">YOUR CIRCLE</div><h2 id="accountTitle">Accounts on this device</h2><p class="settings-intro">Create local profiles, or connect Firebase for secure Google sign-in and cloud chats.</p><div class="cloud-account-section"><div class="cloud-account-copy"><b id="cloudStatus">Firebase isn’t connected</b><small id="cloudHelp">Add your Firebase web app config to enable Google sign-in.</small></div><button type="button" class="cloud-action" id="googleSignIn">Continue with Google</button><button type="button" class="cloud-action secondary" id="configureFirebase">Set up Firebase</button><button type="button" class="cloud-action secondary" id="googleSignOut" hidden>Sign out</button></div><form id="firebaseConfigForm" class="create-account-form" hidden><label>Firebase web app config (JSON)<textarea id="firebaseConfigInput" spellcheck="false" placeholder='{"apiKey":"…","authDomain":"…","projectId":"…","appId":"…"}'></textarea></label><p class="local-note">This browser config is public by design. Never paste a password or private service-account key here.</p><div class="form-actions"><button type="button" class="cancel-create" id="cancelFirebaseConfig">Cancel</button><button type="submit" class="submit-create">Connect</button></div></form><div class="account-list" id="accountList"></div><div class="account-actions" id="accountActions"><button class="create-account-button" id="showCreateAccount">＋ Create local profile</button><button class="edit-account-button" id="editAccount">Edit current</button><button class="delete-account-button" id="deleteAccount">Remove current</button></div><form id="createAccountForm" class="create-account-form" hidden><label>What should we call you?<input id="newAccountName" name="name" required maxlength="40" placeholder="Your name"></label><label>Email (optional)<input id="newAccountEmail" name="email" type="email" placeholder="you@example.com"></label><p class="local-note">This makes a profile on this device only. No password or cloud sign-in is set up.</p><div class="form-actions"><button type="button" class="cancel-create" id="cancelCreateAccount">Cancel</button><button type="submit" class="submit-create">Create profile</button></div></form><form id="editAccountForm" class="create-account-form" hidden><label>Your name<input id="editAccountName" required maxlength="40"></label><label>Email (optional)<input id="editAccountEmail" type="email"></label><div class="form-actions"><button type="button" class="cancel-create" id="cancelEditAccount">Cancel</button><button type="submit" class="submit-create">Save changes</button></div></form><p class="local-note account-footnote">Local profiles aren’t secure logins. Firebase accounts and chats sync to the connected Google Firebase project.</p></section></div>
+  <div class="modal-backdrop" id="settingsBackdrop" hidden><section class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><button class="modal-close" id="closeSettings" aria-label="Close settings">×</button><div class="eyebrow">MAKE IT YOURS</div><h2 id="settingsTitle">Circle settings</h2><p class="settings-intro">A few small things to make this space feel right.</p><label class="setting-row"><span><b>Spoken replies</b><small>Let Circle speak responses out loud</small></span><input type="checkbox" id="speechSetting" checked><i class="toggle"></i></label><label class="setting-row"><span><b>Reduce motion</b><small>Keep animations gentle and still</small></span><input type="checkbox" id="motionSetting"><i class="toggle"></i></label><div class="settings-divider"></div><button class="clear-data" id="clearData">Clear saved chats and preferences</button><p class="local-note">Your chats stay in this browser on this device.</p></section></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
